@@ -171,7 +171,7 @@ document.addEventListener('click', async e => {
     case 'map-filter': mapFilter=d.filter;render();break;
     case 'zoom-in': changeZoom(.15);break;
     case 'zoom-out': changeZoom(-.15);break;
-    case 'reset-map': miniOpen=true;mapPan={x:0,y:0};mapZoom=1;updateMapTransform();break;
+    case 'reset-map': miniOpen=true;mapPan={x:0,y:0};mapZoom=1;render();break;
     case 'toggle-night': nightMode=!nightMode;render();break;
     case 'sound': toggleAmbient();render();break;
     case 'focus-asset':selected=d.id;role=E.asset(state,d.id)?.owner==='delivery'?'delivery':'retail';view='world';inspectorOpen=true;dashboardTab='inv';focusAsset(d.id);render();break;
