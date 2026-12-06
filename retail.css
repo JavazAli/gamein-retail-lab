@@ -11,3 +11,5 @@
 .retail-dashboard .asset-portrait,.retail-dashboard .dashboard-stats,.retail-dashboard .inspector-bottom{display:none}.retail-dashboard .asset-title{padding:10px 14px;min-height:0}.retail-dashboard .asset-title h2{font-size:17px}.retail-dashboard .asset-title p{margin-top:3px}.retail-dashboard .dashboard-content{padding:13px}.modal-body{overflow-anchor:none}.retail-dashboard .dashboard-tabs{min-height:40px}
 @media(max-height:760px){.game-inspector{bottom:100px!important}.retail-dashboard .asset-title{padding:7px 12px}.retail-dashboard .asset-title .eyebrow{display:none}.retail-dashboard .asset-title h2{font-size:15px}.retail-dashboard .asset-title p{font-size:10px}.retail-dashboard .dashboard-tabs button{font-size:10px}.retail-dashboard .retail-mini{height:95px}}
 @media(min-width:1051px) and (max-height:700px){.floor-plan{max-width:440px;margin-inline:auto}.plan-key{font-size:9px}.studio-metrics>div{padding:6px 10px}.studio-metrics b{font-size:18px}}
+
+.minimap-title button{min-width:26px;min-height:26px;padding:3px;background:transparent;color:inherit;border:0;margin-inline-start:auto}.minimap-title button svg{width:13px;height:13px}
