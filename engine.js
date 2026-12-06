@@ -1,5 +1,5 @@
-import * as R from './retail-model.js';
-import {CONFIG,CITY_NAMES,NEIGHBORHOODS} from './config.js';
+import * as R from './retail-model.js?v=retail-2.0.0';
+import {CONFIG,CITY_NAMES,NEIGHBORHOODS} from './config.js?v=retail-2.0.0';
 export const SCHEMA=2;
 export const clone=x=>JSON.parse(JSON.stringify(x));
 export const money=x=>Math.round((x+Number.EPSILON)*100)/100;
