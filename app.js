@@ -1,8 +1,8 @@
-import * as R from './retail-model.js';
-import {initRetailUI,retailSummary} from './retail-ui.js';
-import {icon} from './icons.js';
-import {worldScene, building, plotPositions} from './world.js';
-import * as E from './engine.js';
+import * as R from './retail-model.js?v=retail-2.0.0';
+import {initRetailUI,retailSummary} from './retail-ui.js?v=retail-2.0.0';
+import {icon} from './icons.js?v=retail-2.0.0';
+import {worldScene, building, plotPositions} from './world.js?v=retail-2.0.0';
+import * as E from './engine.js?v=retail-2.0.0';
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=x=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(x??0),credit=x=>`${num(x)} اعتبار`;
 const KEY='gamein-retail-spatial-v2';let state,loadMessage='';
