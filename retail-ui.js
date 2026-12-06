@@ -1,5 +1,5 @@
-import * as R from './retail-model.js';
-import {icon} from './icons.js';
+import * as R from './retail-model.js?v=retail-2.0.0';
+import {icon} from './icons.js?v=retail-2.0.0';
 const fa=x=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(x??0),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const familyName={shelf:'قفسه کوتاه',rack:'قفسه بلند',chiller:'یخچال سرد',freezer:'فریزر'};
 const temperature={ambient:'خشک / محیطی',chilled:'سرد',frozen:'منجمد'};
