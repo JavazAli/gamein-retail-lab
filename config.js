@@ -1,4 +1,4 @@
-import {PRODUCTS} from './retail-model.js';
+import {PRODUCTS} from './retail-model.js?v=retail-2.0.0';
 export const CONFIG = {
  version: 2, unit: 'اعتبار', seed: 1405, demandMultiplier: 1, freightMultiplier: 1, rivalCount: 2, offerCount: 6, rfqCount: 3,
  openingCash: {retail:6000,supplier:3500,supplier2:3500,supplier3:3500,supplier4:3500,supplier5:3500,supplier6:3500,delivery:3000,npcDelivery0:5000,npcDelivery1:5000,rival0:2500,rival1:2500},
