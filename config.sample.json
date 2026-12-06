@@ -1,17 +1,20 @@
 {
-  "version": 1,
+  "version": 2,
   "unit": "اعتبار",
   "seed": 1405,
   "demandMultiplier": 1,
   "freightMultiplier": 1,
   "rivalCount": 2,
-  "offerCount": 3,
+  "offerCount": 6,
   "rfqCount": 3,
   "openingCash": {
     "retail": 6000,
     "supplier": 3500,
     "supplier2": 3500,
     "supplier3": 3500,
+    "supplier4": 3500,
+    "supplier5": 3500,
+    "supplier6": 3500,
     "delivery": 3000,
     "npcDelivery0": 5000,
     "npcDelivery1": 5000,
@@ -22,6 +25,8 @@
     "yogurt": {
       "name": "ماست",
       "cold": true,
+      "temperature": "chilled",
+      "family": "food",
       "essential": true,
       "buy": 8,
       "reference": 14,
@@ -32,6 +37,8 @@
     "rice": {
       "name": "برنج",
       "cold": false,
+      "temperature": "ambient",
+      "family": "food",
       "essential": true,
       "buy": 10,
       "reference": 16,
@@ -42,12 +49,50 @@
     "detergent": {
       "name": "شوینده",
       "cold": false,
+      "temperature": "ambient",
+      "family": "chemical",
       "essential": false,
       "buy": 12,
       "reference": 20,
       "volume": 2,
       "lifetime": 24,
       "sourceCost": 10
+    },
+    "meat": {
+      "name": "گوشت منجمد",
+      "cold": true,
+      "temperature": "frozen",
+      "family": "food",
+      "essential": false,
+      "buy": 18,
+      "reference": 29,
+      "volume": 2,
+      "lifetime": 5,
+      "sourceCost": 15
+    },
+    "icecream": {
+      "name": "بستنی",
+      "cold": true,
+      "temperature": "frozen",
+      "family": "food",
+      "essential": false,
+      "buy": 7,
+      "reference": 13,
+      "volume": 1,
+      "lifetime": 6,
+      "sourceCost": 5
+    },
+    "milk": {
+      "name": "شیر پاکتی فرادما",
+      "cold": false,
+      "temperature": "ambient",
+      "family": "food",
+      "essential": true,
+      "buy": 6,
+      "reference": 10,
+      "volume": 1,
+      "lifetime": 8,
+      "sourceCost": 4
     }
   },
   "facilities": {
@@ -82,8 +127,8 @@
       "name": "انبار Supplier",
       "cost": 0,
       "operating": 8,
-      "storage": 240,
-      "cold": 90,
+      "storage": 480,
+      "cold": 180,
       "service": 0,
       "slots": 0
     },
@@ -193,22 +238,19 @@
     "base": {
       "yogurt": 10,
       "rice": 10,
-      "detergent": 7
+      "detergent": 7,
+      "meat": 7,
+      "icecream": 9,
+      "milk": 10
     },
     "neighborhoodMultipliers": [
       1.15,
       1,
-      0.8,
-      1.05,
-      0.85,
-      1.1
+      0.9
     ],
     "onlineShares": [
       0.35,
-      0.45,
-      0.3,
       0.5,
-      0.35,
       0.4
     ],
     "beta": 2,
