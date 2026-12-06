@@ -1,5 +1,5 @@
 import * as R from './retail-model.js?v=retail-2.0.0';
-import {initRetailUI,retailSummary} from './retail-ui.js?v=retail-2.0.2';
+import {initRetailUI,retailSummary,showRuleError} from './retail-ui.js?v=retail-2.1.0';
 import {icon} from './icons.js?v=retail-2.0.0';
 import {worldScene, building, plotPositions} from './world.js?v=retail-2.0.0';
 import * as E from './engine.js?v=retail-2.0.0';
@@ -20,7 +20,7 @@ const ownerLabel=a=>a.owner===role?'من':a.owner==='retail'||a.owner==='deliver
 const latest=()=>state.reports.at(-1);
 let miniOpen=true;let leftOpen=true;let inspectorOpen=innerWidth>760,dashboardTab='inv',mapFilter='all',mapZoom=1,mapPan={x:0,y:0},nightMode=false,soundOn=false,dragState=null,suppressMapClick=false;
 const navItems=[['world','map','نقشهٔ جهان'],['assets','store','دارایی‌های من'],['market','bag','بازار کالا'],['shipments','truck','حمل‌ونقل'],['research','research','تحقیقات'],['reports','chart','گزارش مالی']];
-function toast(m,error=false){clearTimeout(toastTimer);$('#toast').textContent=m;$('#toast').className='anno-toast show'+(error?' error':'');toastTimer=setTimeout(()=>$('#toast').className='anno-toast',7000);}
+function toast(m,error=false){if(error&&$('#modal')?.open&&$('#modal').classList.contains('retail-modal'))showRuleError(m);clearTimeout(toastTimer);$('#toast').textContent=m;$('#toast').className='anno-toast show'+(error?' error':'');toastTimer=setTimeout(()=>$('#toast').className='anno-toast',7000);}
 function persist(){try{localStorage.setItem(KEY,E.exportSave(state));return true;}catch{toast('ذخیره در مرورگر ممکن نشد؛ از خروجی JSON استفاده کنید.',true);return false;}}
 function commit(type,p,msg='تغییر ثبت شد.'){try{state=E.act(state,type,p);persist();render();if(msg)toast(msg);return true;}catch(e){toast(e.message,true);return false;}}
 function bindSettings(){let f=$('#sales-form');if(!f)return;f.addEventListener('input',()=>{let sum=E.pids(state).reduce((n,p)=>n+Number(f.elements[`slots-${p}`].value),0),a=E.asset(state,f.dataset.asset);$('#slot-hint').textContent=a.retail?'ظرفیت عرضه از پلان فروشگاه می‌آید؛ موجودی و قیمت تصمیم‌های جدا هستند.':`${num(sum)} از ${num(state.config.facilities[a.type].slots)} جایگاه`;$('#slot-hint').className='anno-notice'+(sum>state.config.facilities[a.type].slots?' error':'');for(let p of E.pids(state))$(`[data-final="${p}"]`).textContent='نهایی: '+credit(E.money(Number(f.elements[`price-${p}`].value)*(1-Number(f.elements.discount.value)/100)));});f.addEventListener('submit',e=>{e.preventDefault();let settings={slots:{},prices:{},discount:Number(f.elements.discount.value),offline:!!f.elements.offline?.checked,online:!!f.elements.online?.checked};for(let p of E.pids(state)){settings.slots[p]=Number(f.elements[`slots-${p}`].value);settings.prices[p]=Number(f.elements[`price-${p}`].value);}commit('settings',{assetId:f.dataset.asset,settings},'برنامه ثبت شد.');});}
